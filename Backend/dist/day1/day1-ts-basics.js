@@ -1,3 +1,5 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 function handleApiResponse(response) {
     if (response.success) {
         console.log('Data: ', response.data);
@@ -26,7 +28,7 @@ function getUser(id) {
     };
 }
 function getOrders() {
-    var orders = [
+    const orders = [
         { orderId: 1, userId: 1, amount: 100, status: 'pending' },
         { orderId: 2, userId: 1, amount: 200, status: 'completed' }
     ];
@@ -43,14 +45,14 @@ function getOrders() {
 function setLocation(latitude, second) {
     if (typeof second === 'number') {
         return {
-            latitude: latitude,
+            latitude,
             longitude: second,
             address: ''
         };
     }
     else {
         return {
-            latitude: latitude,
+            latitude,
             longitude: 0,
             address: second
         };
@@ -58,7 +60,8 @@ function setLocation(latitude, second) {
 }
 function describeUser(user) {
     if ("role" in user) {
-        return "Admin: ".concat(user.role);
+        return `Admin: ${user.role}`;
     }
-    return "Customer points: ".concat(user.loyaltyPoints);
+    return `Customer points: ${user.loyaltyPoints}`;
 }
+//# sourceMappingURL=day1-ts-basics.js.map
